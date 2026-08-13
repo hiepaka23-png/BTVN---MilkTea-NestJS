@@ -1,0 +1,55 @@
+.app-container {
+    height: 100vh;
+    background: var(--mat-sys-surface);
+}
+
+mat-sidenav {
+    width: 240px;
+}
+
+mat-sidenav-content {
+    min-height: 100vh;
+}
+
+.menu-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 24px 18px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 0 12px;
+}
+
+.menu-list a {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 13px 16px;
+
+    border-radius: 14px;
+
+    color: #444;
+    text-decoration: none;
+}
+
+.menu-list a:hover {
+    background: #e9ecf7;
+}
+
+.menu-list a.active {
+    background: #d9e2ff;
+    color: #274690;
+    font-weight: 600;
+}

@@ -1,0 +1,53 @@
+<div class="add-wrapper">
+    <a matButton="tonal" class="back-link" routerLink="/drinks">
+        <mat-icon>arrow_back</mat-icon>
+        Quay lại danh sách
+    </a>
+
+    <form class="form-container" novalidate (submit)="save($event)">
+        <mat-form-field appearance="outline">
+            <mat-label>Tên món</mat-label>
+
+            <input matInput type="text" [formField]="drinkForm.name" placeholder="Nhập tên trà sữa" />
+
+            @for (error of drinkForm.name().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Mô tả</mat-label>
+
+            <input matInput type="text" [formField]="drinkForm.description" placeholder="Nhập mô tả trà sữa" />
+
+            @for (error of drinkForm.description().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Giá cơ bản</mat-label>
+
+            <input matInput type="number" [formField]="drinkForm.giaCoBan" placeholder="Nhập giá cơ bản" />
+
+            @for (error of drinkForm.giaCoBan().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Email tác giả</mat-label>
+
+            <input matInput type="email" [formField]="drinkForm.authorEmail" placeholder="Nhập email tác giả" />
+
+            @for (error of drinkForm.authorEmail().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+            }
+        </mat-form-field>
+
+        <button matButton="filled" type="submit" class="btn-save">
+            <mat-icon>save</mat-icon>
+            Lưu trà sữa
+        </button>
+    </form>
+</div>

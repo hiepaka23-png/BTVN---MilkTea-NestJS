@@ -1,0 +1,331 @@
+:host {
+    display: block;
+    width: 100%;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+/* Khung chính của trang */
+.page-wrapper {
+    width: min(100% - 32px, 1280px);
+    margin: 0 auto;
+    padding: 32px;
+    box-sizing: border-box;
+
+    background-color: var(--mat-sys-surface-container-lowest);
+    border-radius: var(--mat-sys-corner-extra-large);
+}
+
+/* Tiêu đề trang nếu có */
+.page-heading {
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    margin: 0 0 8px;
+    font: var(--mat-sys-headline-medium);
+    color: var(--mat-sys-on-surface);
+}
+
+.page-heading p {
+    margin: 0;
+    font: var(--mat-sys-body-medium);
+    color: var(--mat-sys-on-surface-variant);
+}
+
+/* Nút thêm cũ nếu còn dùng */
+.add-link {
+    margin-bottom: 24px;
+}
+
+/* Ô tìm kiếm */
+.search-field {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+/* Hàng chứa chip lọc và ô sắp xếp */
+.filter-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+/* Cụm chip lọc */
+.filter-chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+}
+
+/* Ô sắp xếp */
+.sort-field {
+    width: 230px;
+    flex-shrink: 0;
+}
+
+/* Lưới card */
+.drink-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Card trà sữa */
+.drink-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+
+    background-color: var(--mat-sys-surface-container-low);
+    border-radius: var(--mat-sys-corner-large);
+
+    transition:
+        transform 200ms ease,
+        background-color 200ms ease;
+}
+
+/* Hover card */
+.drink-card:hover {
+    transform: translateY(-8px);
+    background-color: var(--mat-sys-surface-container);
+}
+
+/* Link bọc ảnh */
+.image-link {
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Ảnh card */
+.image-link img,
+.drink-card img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+
+    transition: transform 250ms ease;
+}
+
+/* Zoom ảnh khi hover */
+.drink-card:hover .image-link img {
+    transform: scale(1.05);
+}
+
+/* Focus bàn phím */
+.image-link:focus-visible {
+    outline: 3px solid var(--mat-sys-primary);
+    outline-offset: -3px;
+}
+
+/* Header card */
+.drink-card mat-card-header {
+    min-height: 104px;
+    box-sizing: border-box;
+}
+
+/* Tên món */
+.drink-card mat-card-title {
+    display: -webkit-box;
+    min-height: 56px;
+    overflow: hidden;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    font: var(--mat-sys-title-large);
+    color: var(--mat-sys-on-surface);
+}
+
+/* Giá */
+.drink-card mat-card-subtitle {
+    color: var(--mat-sys-primary);
+}
+
+/* Nội dung card */
+.drink-card mat-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 16px;
+}
+
+/* Mô tả */
+.drink-card mat-card-content p {
+    min-height: 48px;
+    margin: 0 0 16px;
+
+    font: var(--mat-sys-body-medium);
+    color: var(--mat-sys-on-surface-variant);
+}
+
+/* Footer cuối card */
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+/* Icon phổ biến và đắt nhất */
+.status-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+
+    color: var(--mat-sys-primary);
+}
+
+.status-icons mat-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+}
+
+/* Nút xóa */
+.card-footer button {
+    flex-shrink: 0;
+    transition: transform 200ms ease;
+}
+
+.card-footer button:hover {
+    transform: scale(1.08);
+}
+
+/* Trạng thái không tìm thấy */
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 48px 24px;
+
+    text-align: center;
+    color: var(--mat-sys-on-surface-variant);
+}
+
+.empty-state>mat-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 48px;
+}
+
+.empty-state h2 {
+    margin: 16px 0 8px;
+    font: var(--mat-sys-title-large);
+}
+
+.empty-state p {
+    margin: 0;
+    font: var(--mat-sys-body-medium);
+}
+
+/* Loading */
+.loading-wrapper {
+    display: flex;
+    min-height: 420px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.loading-wrapper p {
+    margin: 0;
+    font: var(--mat-sys-body-medium);
+    color: var(--mat-sys-on-surface-variant);
+}
+
+/* FAB thêm món */
+.add-fab {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    z-index: 20;
+}
+
+/* Chip lọc */
+.filter-chips {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Tăng kích thước từng chip */
+.filter-chips .mat-mdc-chip {
+    height: 46px;
+    padding: 0 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 14px;
+}
+
+/* Icon dấu tick */
+.filter-chips .mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+/* Chữ trong chip */
+.filter-chips .mdc-evolution-chip__text-label {
+    font-size: 16px;
+}
+
+/* Tablet */
+@media (max-width: 950px) {
+    .drink-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Điện thoại */
+@media (max-width: 620px) {
+    :host {
+        padding: 16px 0;
+    }
+
+    .page-wrapper {
+        width: min(100% - 24px, 1280px);
+        padding: 24px 16px;
+    }
+
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .filter-chips {
+        width: 100%;
+    }
+
+    .sort-field {
+        width: 100%;
+    }
+
+    .drink-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .image-link img,
+    .drink-card img {
+        height: 200px;
+    }
+
+    .add-fab {
+        right: 16px;
+        bottom: 16px;
+    }
+}

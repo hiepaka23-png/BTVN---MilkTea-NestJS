@@ -1,0 +1,16 @@
+export interface Topping {
+  name: string;
+  quantity: number;
+  unit: string;
+}
+
+export interface DrinkModel {
+  id: number;
+  name: string;
+  description: string;
+  giaCoBan: number;
+  toppings: Topping[];
+  imgUrl: string;
+  isPopular: boolean;
+  authorEmail: string;
+}

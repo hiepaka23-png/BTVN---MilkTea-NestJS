@@ -1,0 +1,88 @@
+import { DrinkModel } from './models';
+
+export const MOCK_DRINKS: DrinkModel[] = [
+  {
+    id: 1,
+    name: 'Trà Sữa Thái Xanh',
+    description: 'Thơm ngon, đậm vị, uống là nhớ.',
+    giaCoBan: 42000,
+    imgUrl: 'https://cdn.tgdd.vn/Files/2019/11/11/1217662/4-cach-nau-tra-sua-thai-xanh-va-tra-sua-thai-do-ngon-tai-nha-202203180949391758.jpg?w=600',
+    authorEmail: "hiepakaa@gmail.com",
+    toppings: [
+      { name: 'Trân châu đen', quantity: 20, unit: 'viên' },
+      { name: 'Thạch dẻo', quantity: 10, unit: 'viên' },
+      { name: 'Rau câu', quantity: 4, unit: 'cục' },
+    ],
+    isPopular: true,
+  },
+  {
+    id: 2,
+    name: 'Trà Sữa Truyền Thống',
+    description: 'Thanh mát, ngọt vị, đậm đà vị tuổi thơ.',
+    giaCoBan: 35000,
+    imgUrl: 'https://cdn.tgdd.vn/Files/2021/08/10/1374160/hoc-cach-pha-tra-sua-o-long-dai-loan-thom-ngon-chuan-vi-ai-cung-me-202108100039248020.jpg?w=600',
+    authorEmail: "mikademy@gmail.com",
+    toppings: [
+      { name: 'Trân châu đen', quantity: 20, unit: 'viên' },
+      { name: 'Phô mai', quantity: 5, unit: 'viên' },
+      { name: 'Thạch dai dai', quantity: 10, unit: 'viên' },
+    ],
+    isPopular: true,
+  },
+  {
+    id: 3,
+    name: 'Trà Sữa SiCuLa',
+    description: 'Ngọt như mía, uống là mê.',
+    giaCoBan: 55000,
+    authorEmail: "siuuuuu7@gmail.com",
+    imgUrl: 'https://cdn2.fptshop.com.vn/unsafe/tra_sua_socola_4_22771e78dc.jpg?w=600',
+    toppings: [
+      { name: 'Trân châu đen', quantity: 15, unit: 'viên' },
+      { name: 'Phô mai', quantity: 5, unit: 'viên' },
+      { name: 'Bánh flan sicula', quantity: 2, unit: 'miếng' },
+    ],
+    isPopular: false,
+  },
+  {
+    id: 4,
+    name: 'Trà Sữa Matcha',
+    description: 'Thơm ngon, đậm vị, uống là nhớ.',
+    giaCoBan: 42000,
+    imgUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4MUD-tL-P1TTXpc1KFG749lEd-dod6cCKPA&s?w=600',
+    authorEmail: "quanTrasua102@gmail.com",
+    toppings: [
+      { name: 'Trân châu đen', quantity: 20, unit: 'viên' },
+      { name: 'Thạch dẻo', quantity: 10, unit: 'viên' },
+      { name: 'Rau câu', quantity: 4, unit: 'cục' },
+    ],
+    isPopular: true,
+  },
+  {
+    id: 5,
+    name: 'Trà Sữa Bạc Hà',
+    description: 'Thanh mát, ngọt dịu, vị bạc hà, 1 ngụm là lên mây.',
+    giaCoBan: 36000,
+    imgUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCqCyeug5KJxlMQYtb_80hBBp2CigOauwz0Q&s?w=600',
+    authorEmail: "helloImHiep@gmail.com",
+    toppings: [
+      { name: 'Trân châu trắng', quantity: 15, unit: 'viên' },
+      { name: 'Thạch dẻo', quantity: 10, unit: 'viên' },
+      { name: 'Rau câu', quantity: 5, unit: 'cục' },
+    ],
+    isPopular: true,
+  },
+  {
+    id: 6,
+    name: 'Trà Sữa Dâu Tây',
+    description: 'Ngọt ngào hương dâu, thơm ngon khó cưỡng, càng uống càng phê.',
+    giaCoBan: 40000,
+    imgUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvNWNiecgOYFj60kw2FmuqhTm-Qth9iPS0Ig&s?w=600',
+    authorEmail: "MuoiGioKem7@gmail.com",
+    toppings: [
+      { name: 'Trân châu trắng', quantity: 15, unit: 'viên' },
+      { name: 'Rau câu dâu', quantity: 10, unit: 'viên' },
+      { name: 'Dâu tươi', quantity: 4, unit: 'miếng' },
+    ],
+    isPopular: false,
+  },
+];

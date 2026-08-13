@@ -1,0 +1,134 @@
+<div class="detail-wrapper">
+    <a matButton="filled" class="back-link" routerLink="/drinks">
+        <mat-icon>arrow_back</mat-icon>
+        Quay lại danh sách trà sữa
+    </a>
+
+    @if (selectedDrink(); as drink) {
+    <div class="card">
+        <img [src]="drink.imgUrl" [alt]="drink.name" class="drink-img" />
+
+        <div class="drink-heading">
+            <div>
+                <p class="drink-name">{{ drink.name }}</p>
+                <p class="drink-desc">{{ drink.description }}</p>
+            </div>
+
+            <span class="drink-type">
+                @if (drink.giaCoBan < 40000) { Bình dân } @else if (drink.giaCoBan < 50000) { Tiêu chuẩn } @else { Cao
+                    cấp } </span>
+        </div>
+
+        <div class="info-row">
+            <span>Giá cơ bản</span>
+
+            <strong class="price">
+                {{ drink.giaCoBan | number }} VND
+            </strong>
+        </div>
+        <div class="info-row author-row">
+            <span>Email liên hệ</span>
+
+            <strong class="author-email">
+                {{ drink.authorEmail }}
+            </strong>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <h2>Số lượng</h2>
+
+            <div class="qty-row">
+                <button matIconButton type="button" aria-label="Giảm số ly" [disabled]="demSoLy() <= 1"
+                    (click)="giamSoLy()">
+                    <mat-icon>remove</mat-icon>
+                </button>
+
+                <p class="qty-value" aria-live="polite" aria-atomic="true">
+                    {{ demSoLy() }} ly
+                </p>
+
+                <button matIconButton type="button" aria-label="Tăng số ly" (click)="tangSoLy()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="section">
+            <h2>Danh sách topping</h2>
+
+            <div class="topping-list">
+                @for (
+                topping of toppingCanDung();
+                track topping.name;
+                let i = $index;
+                let even = $even
+                ) {
+                <div class="topping-row" [class.row-alt]="even">
+                    <span>
+                        {{ i + 1 }}. {{ topping.name }}
+                    </span>
+
+                    <strong>
+                        {{ topping.quantity }} {{ topping.unit }}
+                    </strong>
+                </div>
+                } @empty {
+                <p class="empty-text">
+                    Không có topping nào
+                </p>
+                }
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="summary">
+            <div class="summary-row">
+                <span>Tạm tính</span>
+
+                <strong>
+                    {{ tongTien() | number }} VND
+                </strong>
+            </div>
+
+            @if (demSoLy() >= 5) {
+            <div class="summary-row discount-row">
+                <span>Giảm giá 10%</span>
+
+                <strong>
+                    -{{ tongTien() - tongTienSauGiamGia() | number }}
+                    VND
+                </strong>
+            </div>
+            }
+
+            <div class="summary-row final-row">
+                <span>Thanh toán</span>
+
+                <strong>
+                    {{ tongTienSauGiamGia() | number }} VND
+                </strong>
+            </div>
+<!-- 
+            <div class="summary-row">
+                <span>Tổng số topping</span>
+                <strong>{{ tongSoTopping() }}</strong>
+            </div> -->
+        </section>
+    </div>
+    } @else {
+    <div class="card not-found">
+        <mat-icon>search_off</mat-icon>
+
+        <h2>Không tìm thấy trà sữa</h2>
+
+        <a matButton="filled" routerLink="/drinks">
+            Quay lại danh sách
+        </a>
+    </div>
+    }
+</div>

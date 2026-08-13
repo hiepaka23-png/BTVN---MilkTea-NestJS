@@ -1,0 +1,143 @@
+<div class="page-wrapper">
+
+    @if (loading()) {
+    <div class="loading-wrapper">
+        <mat-spinner diameter="56"></mat-spinner>
+
+        <p>Đang tải danh sách trà sữa...</p>
+    </div>
+    } @else {
+
+    <!-- Ô tìm kiếm -->
+    <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Tìm trà sữa</mat-label>
+
+        <mat-icon matPrefix>search</mat-icon>
+
+        <input matInput type="search" [ngModel]="keyword()" (ngModelChange)="keyword.set($event)"
+            placeholder="Nhập tên trà sữa" />
+    </mat-form-field>
+
+    <!-- Bộ lọc và sắp xếp -->
+    <div class="filter-row">
+
+        <mat-chip-listbox class="filter-chips" aria-label="Lọc danh sách trà sữa" [value]="selectedFilter()"
+            (change)="selectedFilter.set($any($event).value)">
+
+            <mat-chip-option value="all">
+                Tất cả
+            </mat-chip-option>
+
+            <mat-chip-option value="popular">
+                Phổ biến
+            </mat-chip-option>
+
+            <mat-chip-option value="expensive">
+                Đắt tiền
+            </mat-chip-option>
+
+        </mat-chip-listbox>
+
+        <mat-form-field appearance="outline" class="sort-field">
+            <mat-label>Sắp xếp theo giá</mat-label>
+
+            <mat-select [value]="sortType()" (valueChange)="sortType.set($event)">
+
+                <mat-option value="none">
+                    Mặc định
+                </mat-option>
+
+                <mat-option value="asc">
+                    Giá tăng dần
+                </mat-option>
+
+                <mat-option value="desc">
+                    Giá giảm dần
+                </mat-option>
+
+            </mat-select>
+        </mat-form-field>
+
+    </div>
+
+    <!-- Danh sách món -->
+    <div class="drink-grid">
+
+        @for (drink of filterDrinks(); track drink.id) {
+        <mat-card class="drink-card">
+
+            <a class="image-link" [routerLink]="['/drinks', drink.id]" [attr.aria-label]="'Xem chi tiết ' + drink.name">
+
+                <img mat-card-image [src]="drink.imgUrl" [alt]="drink.name" />
+            </a>
+
+            <mat-card-header>
+                <mat-card-title>
+                    {{ drink.name }}
+                </mat-card-title>
+
+                <mat-card-subtitle>
+                    {{ drink.giaCoBan | number }} VND
+                </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+                <p>{{ drink.description }}</p>
+
+                <div class="card-footer">
+
+                    <div class="status-icons">
+                        @if (drink.isPopular) {
+                        <mat-icon aria-hidden="true" title="Món phổ biến">
+
+                            local_fire_department
+                        </mat-icon>
+                        }
+
+                        @if (drink.giaCoBan === giaMax()) {
+                        <mat-icon aria-hidden="true" title="Món có giá cao nhất">
+
+                            diamond
+                        </mat-icon>
+                        }
+                    </div>
+                    <button matIconButton type="button" (click)="toggleFavorite(drink.id); $event.stopPropagation()"
+                        aria-label="Yêu thích">
+
+                        <mat-icon [class.favorite-active]="isFavorite(drink.id)">
+                            {{ isFavorite(drink.id) ? 'favorite' : 'favorite_border' }}
+                        </mat-icon>
+
+                    </button>
+                    <button matIconButton type="button" aria-label="Xóa trà sữa" (click)="xoaDrink(drink)">
+
+                        <mat-icon>delete</mat-icon>
+                    </button>
+
+                </div>
+            </mat-card-content>
+
+        </mat-card>
+        } @empty {
+        <div class="empty-state">
+            <mat-icon aria-hidden="true">
+                search_off
+            </mat-icon>
+
+            <h2>Không tìm thấy trà sữa</h2>
+
+            <p>
+                Không có món nào phù hợp với từ khóa hoặc bộ lọc của bạn.
+            </p>
+        </div>
+        }
+
+    </div>
+    }
+
+</div>
+
+<a matFab class="add-fab" routerLink="/drinks/new" aria-label="Thêm trà sữa mới">
+
+    <mat-icon>add</mat-icon>
+</a>

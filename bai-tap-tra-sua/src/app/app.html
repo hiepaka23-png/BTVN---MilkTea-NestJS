@@ -1,0 +1,71 @@
+<mat-sidenav-container class="app-container">
+
+    <!-- MENU BÊN TRÁI -->
+    <mat-sidenav #drawer [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()">
+
+        <div class="menu-title">
+            <mat-icon>local_cafe</mat-icon>
+            <span>Menu trà sữa</span>
+        </div>
+
+        <nav class="menu-list">
+
+            <a matButton routerLink="/drinks" routerLinkActive="active">
+                <mat-icon>home</mat-icon>
+                <span>Trang chủ</span>
+            </a>
+
+            <a matButton routerLink="/drinks/new" routerLinkActive="active">
+                <mat-icon>add_circle</mat-icon>
+                <span>Thêm trà sữa</span>
+            </a>
+            <a matButton routerLink="/drinks" [queryParams]="{ view: 'favorites' }">
+
+                <mat-icon>favorite</mat-icon>
+                <span>Yêu thích</span>
+            </a>
+
+            <a matButton>
+                <mat-icon>star</mat-icon>
+                <span>Phổ biến</span>
+            </a>
+
+            <a matButton>
+                <mat-icon>bar_chart</mat-icon>
+                <span>Thống kê</span>
+            </a>
+
+        </nav>
+
+    </mat-sidenav>
+    <mat-sidenav-content>
+
+        <mat-toolbar class="shop-title">
+
+            @if (isMobile()) {
+            <button matIconButton type="button" aria-label="Mở menu" (click)="drawer.toggle()">
+
+                <mat-icon>menu</mat-icon>
+
+            </button>
+            }
+
+            <span class="shop-name">
+                QUÁN TRÀ SỮA 102
+            </span>
+
+            <span class="toolbar-spacer"></span>
+
+            <button matIconButton type="button" aria-label="Cài đặt">
+
+                <mat-icon>settings</mat-icon>
+
+            </button>
+
+        </mat-toolbar>
+
+        <router-outlet />
+
+    </mat-sidenav-content>
+
+</mat-sidenav-container>
